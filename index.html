@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아랑아트컴퍼니</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --bg-soft: #F3ECE1;
+    --surface: #FFFFFF;
+    --surface-tint: #FBF8F3;
+    --ink: #241D17;
+    --ink-muted: #6C5F53;
+    --gold: #B08748;
+    --gold-deep: #8C6830;
+    --gold-soft: rgba(176, 135, 72, 0.14);
+    --line: rgba(36, 29, 23, 0.10);
+    --line-gold: rgba(176, 135, 72, 0.35);
+    --shadow: 0 14px 36px rgba(36, 29, 23, 0.06);
+    --radius: 20px;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --font-serif: 'Hahmlet', 'Noto Serif KR', Georgia, serif;
+    --font-latin: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15120F;
+      --bg-soft: #1D1813;
+      --surface: #211C17;
+      --surface-tint: #26201A;
+      --ink: #F4EDE2;
+      --ink-muted: #B9AC9C;
+      --gold: #CCA463;
+      --gold-deep: #E2BE82;
+      --gold-soft: rgba(204, 164, 99, 0.15);
+      --line: rgba(244, 237, 226, 0.10);
+      --line-gold: rgba(204, 164, 99, 0.35);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 0;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-gold);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 2px;
+  }
+
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-title strong {
+    font-family: var(--font-latin);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--gold-deep);
+    white-space: nowrap;
+  }
+
+  .brand-title span {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .nav-links a:hover {
+    color: var(--gold-deep);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .header-cta:active {
+    transform: scale(0.97);
+  }
+
+  @media (min-width: 780px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+
+  /* Mobile quick nav strip */
+  .quick-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+
+  .quick-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-strip a {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-tint);
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 780px) {
+    .quick-strip {
+      display: none;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 36px 0 44px;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .hero {
+      padding: 64px 0 72px;
+    }
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.24;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-lead {
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    margin: 0 0 26px;
+    max-width: 520px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line-gold);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .logo-showcase {
+    background: #FFFFFF;
+    border: 1px solid var(--line-gold);
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+  }
+
+  .logo-showcase img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .logo-caption {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(36, 29, 23, 0.08);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #7D633A;
+    text-transform: uppercase;
+  }
+
+  /* Section common */
+  section {
+    padding: 44px 0;
+  }
+
+  @media (min-width: 820px) {
+    section {
+      padding: 64px 0;
+    }
+  }
+
+  .section-soft {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+  }
+
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3.6vw, 32px);
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+  }
+
+  /* Philosophy */
+  .quote-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 2.8vw, 24px);
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+
+  .quote-body {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+  }
+
+  /* Services */
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .service-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-num {
+    font-family: var(--font-latin);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+
+  .service-card h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .service-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Artist & Attirang Voice */
+  .feature-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 820px) {
+    .feature-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .feature-card.accent {
+    background: linear-gradient(155deg, var(--surface) 0%, var(--surface-tint) 100%);
+    border-color: var(--line-gold);
+  }
+
+  .script-name {
+    font-family: var(--font-latin);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(30px, 4.5vw, 40px);
+    line-height: 1.15;
+    color: var(--gold-deep);
+    margin: 4px 0 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .artist-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .meta-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-item span {
+    font-size: 11.5px;
+    color: var(--gold-deep);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    padding-top: 4px;
+  }
+
+  /* Moments */
+  .moments-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 720px) {
+    .moments-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .moment-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .moment-visual {
+    height: 116px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 28% 25%, var(--gold-soft), transparent 65%), var(--bg-soft);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+
+  .moment-card h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .moment-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    gap: 22px;
+  }
+
+  @media (min-width: 820px) {
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: start;
+      gap: 32px;
+    }
+  }
+
+  .contact-channels {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .channel-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .channel-box.kakao {
+    border-color: var(--line-gold);
+    background: var(--surface-tint);
+  }
+
+  .channel-box strong {
+    display: block;
+    font-size: 14.5px;
+  }
+
+  .channel-box span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
+  .channel-arrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    white-space: nowrap;
+  }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  @media (min-width: 560px) {
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  }
+
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 8px 0 0;
+  }
+
+  .form-status {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .form-status.error {
+    display: block;
+    background: rgba(190, 65, 50, 0.12);
+    color: #B43C2E;
+  }
+
+  .form-status.ok {
+    display: block;
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+  }
+
+  /* Footer */
+  footer {
+    padding: 28px 0 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-mini">
+        <span class="brand-mark">
+          <img src="logo.png" alt="아랑아트컴퍼니 로고">
+        </span>
+        <span class="brand-title">
+          <strong>ARANG ART COMPANY</strong>
+          <span>아랑아트컴퍼니 · 아띠랑 보이스</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#services">서비스</a>
+        <a href="#artist">아티스트</a>
+        <a href="#attirang">아띠랑 보이스</a>
+        <a href="#contact">공연 문의</a>
+      </nav>
+      <a href="https://open.kakao.com/me/Arangart" target="_blank" rel="noopener" class="header-cta">카카오톡 문의 ↗</a>
+    </div>
+    <nav class="quick-strip" aria-label="빠른 이동">
+      <a href="#about">소개</a>
+      <a href="#services">서비스</a>
+      <a href="#artist">아티스트</a>
+      <a href="#attirang">아띠랑 보이스</a>
+      <a href="#moments">무대 구성</a>
+      <a href="#contact">섭외 문의</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Music · Artistry · Connection</div>
+          <h1>아름다운 음악으로<br>마음을 잇다.</h1>
+          <p class="hero-lead">
+            특별한 순간에 어울리는 선율, 마음에 오래 남는 감동.<br>
+            아랑아트컴퍼니는 성악과 클래식 연주, 공연 기획을 통해 예술가와 무대, 그리고 관객을 연결합니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">공연 및 섭외 문의</a>
+            <a href="#services" class="btn-outline">서비스 살펴보기</a>
+          </div>
+        </div>
+        <div class="logo-showcase">
+          <img src="logo.png" alt="아랑아트컴퍼니 · 아띠랑 보이스 공식 로고">
+          <div class="logo-caption">Arang Art Company · Attirang Voice</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Our Philosophy</div>
+          <h2>작은 무대부터 기업·기관 행사까지</h2>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">“음악은 소리로 시작하지만, 마음에 남는 감동으로 완성됩니다.”</p>
+          <p class="quote-body">
+            아랑아트컴퍼니는 성악과 클래식 연주, 축가, 공연 기획을 통해 예술가와 무대를 잇습니다.
+            한 사람에게는 잊지 못할 순간을, 한 공간에는 품격 있는 울림을, 모든 관객에게는 오래 기억될 감동을 전하고자 합니다.
+            행사의 목적과 공간에 맞는 음악과 예술가를 세심하게 제안합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What We Do</div>
+          <h2>음악이 필요한 모든 순간</h2>
+          <p>행사의 성격과 관객, 공간의 울림에 어울리는 공연을 함께 고민합니다.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-num">01 / VOCAL</div>
+            <h3>성악 · 축가</h3>
+            <p>결혼식과 기념행사에 어울리는 아름다운 목소리와 품격 있는 감동의 무대.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">02 / CLASSICAL</div>
+            <h3>클래식 연주</h3>
+            <p>성악, 피아노, 기악 및 앙상블 등 행사 분위기에 맞춘 섬세한 연주 구성.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">03 / PLANNING</div>
+            <h3>공연 기획</h3>
+            <p>행사 목적과 예산, 일정에 맞춘 맞춤형 공연 프로그램 구성과 진행 협의.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">04 / ARTISTS</div>
+            <h3>아티스트 섭외</h3>
+            <p>공연 콘셉트에 어울리는 전문 연주자와 보컬리스트 연결 및 일정 조율.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="artist" class="section-soft">
+      <div class="wrap feature-grid">
+        <article class="feature-card">
+          <div>
+            <div class="eyebrow">Artist · Soprano</div>
+            <div class="script-name">Da-hye Kang</div>
+            <div class="artist-role">강다혜 · 소프라노 · 아티스트 디렉터</div>
+            <p style="margin:0; color:var(--ink-muted); font-size:14.5px;">
+              클래식 성악을 바탕으로 무대와 관객을 잇는 소프라노이자 아랑아트컴퍼니의 아티스트 디렉터입니다.
+              음악의 완성도와 공연의 목적을 함께 생각하며, 각 무대에 어울리는 예술적 경험을 만들어 갑니다.
+            </p>
+            <div class="meta-list">
+              <div class="meta-item">
+                <span>활동 분야</span>
+                <div>성악 공연 · 교회 음악 · 행사 및 공연 기획</div>
+              </div>
+              <div class="meta-item">
+                <span>주요 활동</span>
+                <div>합창 및 무대 공연, 국내외 초청 공연</div>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="inline-link">공연 프로필 및 섭외 문의 →</a>
+        </article>
+
+        <article id="attirang" class="feature-card accent">
+          <div>
+            <div class="eyebrow">Our Vocal Ensemble</div>
+            <div class="script-name">Attirang Voice</div>
+            <div class="artist-role">아띠랑 보이스 · 아랑아트컴퍼니 소속 공연팀</div>
+            <p style="margin:0; color:var(--ink-muted); font-size:14.5px;">
+              서로 다른 목소리가 만나 하나의 아름다운 울림이 됩니다.
+              클래식 성악의 섬세한 표현과 다채로운 목소리의 조화를 바탕으로, 기념행사와 문화공연, 기업·기관 행사 등 각 무대의 분위기에 어울리는 음악을 선보입니다.
+            </p>
+            <div class="meta-list">
+              <div class="meta-item">
+                <span>공연 구성</span>
+                <div>성악 솔로 · 중창 앙상블 · 맞춤형 행사 레퍼토리</div>
+              </div>
+              <div class="meta-item">
+                <span>진행 방식</span>
+                <div>행사 목적과 관객에 맞춘 프로그램 사전 협의</div>
+              </div>
+            </div>
+          </div>
+          <a href="https://open.kakao.com/me/Arangart" target="_blank" rel="noopener" class="inline-link">아띠랑 보이스 카카오톡 문의 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="moments">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Selected Moments</div>
+          <h2>음악으로 기억되는 순간</h2>
+          <p>공연의 성격과 현장에 맞춰 섬세하게 준비합니다.</p>
+        </div>
+        <div class="moments-grid">
+          <article class="moment-card">
+            <div class="moment-visual" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.5">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3>Vocal Performance</h3>
+            <p>성악 · 보컬 앙상블 공연</p>
+          </article>
+          <article class="moment-card">
+            <div class="moment-visual" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.5">
+                <path d="M3 19h18M5 19V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/>
+                <path d="M8 10h8M8 14h8"/>
+              </svg>
+            </div>
+            <h3>Classical Music</h3>
+            <p>피아노 · 현악 · 실내악 연주</p>
+          </article>
+          <article class="moment-card">
+            <div class="moment-visual" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.5">
+                <path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.2l-4.3 2.3.8-4.9L5 8.2l4.8-.7L12 3z"/>
+              </svg>
+            </div>
+            <h3>Special Events</h3>
+            <p>웨딩 축가 · 기업 · 기관 기념 무대</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-soft">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Let's Make a Moment</div>
+          <h2 style="font-family:var(--font-serif); font-size:clamp(24px,3.8vw,32px); margin:0 0 10px; line-height:1.3;">
+            아름다운 음악을<br>함께 준비하겠습니다.
+          </h2>
+          <p style="margin:0; color:var(--ink-muted); font-size:14.5px;">
+            공연 날짜와 장소, 행사 목적을 알려주시면 가능한 구성과 진행 방향을 함께 상의하겠습니다.
+          </p>
+          <div class="contact-channels">
+            <a href="https://open.kakao.com/me/Arangart" target="_blank" rel="noopener" class="channel-box kakao">
+              <div>
+                <strong>카카오톡 오픈프로필 상담</strong>
+                <span>open.kakao.com/me/Arangart</span>
+              </div>
+              <span class="channel-arrow">바로가기 ↗</span>
+            </a>
+            <div class="channel-box">
+              <div>
+                <strong>섭외 이메일</strong>
+                <span style="user-select:text; -webkit-user-select:text;">arangartcompany@naver.com</span>
+              </div>
+              <span class="channel-arrow">길게 눌러 복사</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="inquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <label class="field">성함 / 담당자명 *
+                <input type="text" id="name" placeholder="예: 홍길동" required>
+              </label>
+              <label class="field">회사 / 기관명
+                <input type="text" id="org" placeholder="선택 입력">
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">문의 종류 *
+                <select id="type" required>
+                  <option value="">선택해 주세요</option>
+                  <option value="성악 / 축가">성악 / 축가</option>
+                  <option value="클래식 연주">클래식 연주</option>
+                  <option value="공연 기획">공연 기획</option>
+                  <option value="아티스트 섭외">아티스트 섭외</option>
+                  <option value="기타 문의">기타 문의</option>
+                </select>
+              </label>
+              <label class="field">희망 공연일
+                <input type="text" id="date" placeholder="예: 2026년 12월 20일">
+              </label>
+            </div>
+            <label class="field">회신 연락처 / 이메일 *
+              <input type="text" id="replyTo" placeholder="연락받으실 전화번호 또는 이메일" required>
+            </label>
+            <label class="field">문의 내용 *
+              <textarea id="message" placeholder="행사 장소, 분위기, 원하시는 곡이나 편성 등을 적어 주세요." required></textarea>
+            </label>
+            <button type="submit" class="btn-primary" style="width:100%;">문의 양식 만들기</button>
+          </div>
+          <p class="form-note">버튼을 누르면 바로 보내실 수 있는 문의 문구가 아래에 만들어집니다.</p>
+          <div id="formStatus" class="form-status" role="status"></div>
+          <pre id="formPreview" style="display:none; margin:10px 0 0; padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--line-gold); font-family:inherit; font-size:13px; white-space:pre-wrap; word-break:break-word; user-select:text; -webkit-user-select:text;"></pre>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>ARANG ART COMPANY</strong> · 아름다운 음악으로 마음을 잇다</div>
+      <div>© ARANG ART COMPANY. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('inquiryForm');
+    const statusEl = document.getElementById('formStatus');
+    const previewEl = document.getElementById('formPreview');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const org = document.getElementById('org').value.trim();
+      const type = document.getElementById('type').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const replyTo = document.getElementById('replyTo').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !type || !replyTo || !message) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = '성함, 문의 종류, 회신 연락처, 문의 내용을 모두 입력해 주세요.';
+        previewEl.style.display = 'none';
+        return;
+      }
+
+      const lines = [
+        `[아랑아트컴퍼니 ${type} 문의]`,
+        `성함/담당자명: ${name}`,
+        org ? `회사/기관명: ${org}` : null,
+        date ? `희망 공연일: ${date}` : null,
+        `회신 연락처: ${replyTo}`,
+        '',
+        '[문의 내용]',
+        message
+      ].filter(Boolean).join('\n');
+
+      statusEl.className = 'form-status ok';
+      statusEl.textContent = '아래 문구를 길게 눌러 복사한 뒤 카카오톡 오픈프로필이나 메일(arangartcompany@naver.com)로 보내 주세요.';
+      previewEl.textContent = lines;
+      previewEl.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
