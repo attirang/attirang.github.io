@@ -623,10 +623,30 @@
     align-items: start;
   }
 
-  @media (min-width: 760px) {
+  @media (min-width: 1000px) {
     .press-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+    .press-card-wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .press-card-wide .press-links {
+      margin-top: 0;
+      flex-shrink: 0;
+      justify-content: flex-end;
+      max-width: 400px;
+    }
+  }
+
+  .press-wide-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
   }
 
   .press-card,
@@ -700,8 +720,78 @@
     color: var(--ink-muted);
   }
 
+  .press-videos {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .press-videos-caption {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gold-deep);
+  }
+
+  .press-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .press-video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mini-video {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .mini-video .media-embed {
+    margin-top: 0;
+    border-radius: 12px;
+  }
+
+  .mini-video-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .mini-video-body strong {
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .mini-video-body span {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .mini-video .link-chip {
+    align-self: flex-start;
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+
   .press-card .media-embed {
     margin-top: 6px;
+  }
+
+  .press-card .mini-video .media-embed {
+    margin-top: 0;
   }
 
   .media-embed {
@@ -1139,7 +1229,31 @@
                 <a class="link-chip" href="https://www.asiae.co.kr/article/2025052419360563867" target="_blank" rel="noopener">아시아경제 · 2025.05.24 ↗</a>
                 <a class="link-chip" href="https://www.munhwa.com/article/11507789" target="_blank" rel="noopener">문화일보 · 2025.05.25 ↗</a>
               </div>
-              <p class="press-note">개막식 현장 유튜브 영상은 공식 채널에서 별도 확인되지 않아 기사 링크로 연결합니다.</p>
+              <div class="press-videos">
+                <div class="press-videos-caption">2025 자라섬 꽃 페스타 개막식 공연 영상</div>
+                <div class="press-video-grid">
+                  <div class="mini-video">
+                    <div class="media-embed">
+                      <iframe src="https://www.youtube-nocookie.com/embed/sAi6L0UQ9uA?rel=0" title="오솔레 — 2025 자라섬 꽃 페스타 개막식 공연 영상 (attirante voice 아띠랑보이스)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mini-video-body">
+                      <strong>오솔레</strong>
+                      <span>attirante voice 아띠랑보이스 · 2025.06.01</span>
+                    </div>
+                    <a class="link-chip" href="https://youtube.com/shorts/sAi6L0UQ9uA" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+                  </div>
+                  <div class="mini-video">
+                    <div class="media-embed">
+                      <iframe src="https://www.youtube-nocookie.com/embed/QoQmqHtSCCM?rel=0" title="우정의노래 — 2025 자라섬 꽃 페스타 개막식 공연 영상 (attirante voice 아띠랑보이스)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mini-video-body">
+                      <strong>우정의노래</strong>
+                      <span>attirante voice 아띠랑보이스 · 2025.06.01</span>
+                    </div>
+                    <a class="link-chip" href="https://youtube.com/shorts/QoQmqHtSCCM" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+                  </div>
+                </div>
+              </div>
             </article>
 
             <article class="press-card">
@@ -1155,6 +1269,19 @@
                 <a class="link-chip" href="https://www.youtube.com/watch?v=YfikUkX-qWQ" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
               </div>
               <p class="press-note">중랑구청 공식 유튜브 「[중랑스케치] 용마산에서 바라본 새해 첫 일출!!」 현장 영상입니다.</p>
+            </article>
+
+            <article class="press-card press-card-wide">
+              <div class="press-wide-text">
+                <div class="press-kicker">2024.05.05(일) 14:00~15:00 · 화성시 우리꽃식물원</div>
+                <h3>2024 화성시 우리꽃식물원 자생화 전시회 「봄의 향연」</h3>
+                <p class="press-role">팝페라 공연 (아띠랑 보이스 출연)</p>
+                <p class="press-desc">어린이날을 맞아 화성시 우리꽃식물원에서 열린 자생화 전시회 「봄의 향연」 팝페라 공연 무대에 아띠랑 보이스가 출연했습니다.</p>
+              </div>
+              <div class="press-links">
+                <a class="link-chip" href="https://www.fnnews.com/news/202404191524496014" target="_blank" rel="noopener">파이낸셜뉴스 · 뉴시스 (2024.04.19) ↗</a>
+                <a class="link-chip" href="https://botanic.hscity.go.kr/botanic/thema/festival.jsp?use=N" target="_blank" rel="noopener">화성시 우리꽃식물원 공식 안내 ↗</a>
+              </div>
             </article>
           </div>
         </div>
@@ -1196,28 +1323,6 @@
                 <p class="video-meta">소프라노 강다혜 · 오페라뮤</p>
               </div>
               <a class="link-chip" href="https://youtu.be/AX-z2st7M_Q" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
-            </article>
-
-            <article class="video-card">
-              <div class="media-embed">
-                <iframe src="https://www.youtube-nocookie.com/embed/sAi6L0UQ9uA?rel=0" title="오솔레 — attirante voice 아띠랑보이스 (Shorts, 2025.06.01)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <div class="video-body">
-                <h3>오솔레</h3>
-                <p class="video-meta">attirante voice 아띠랑보이스 · 2025.06.01</p>
-              </div>
-              <a class="link-chip" href="https://youtube.com/shorts/sAi6L0UQ9uA" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
-            </article>
-
-            <article class="video-card">
-              <div class="media-embed">
-                <iframe src="https://www.youtube-nocookie.com/embed/QoQmqHtSCCM?rel=0" title="우정의노래 — attirante voice 아띠랑보이스 (Shorts, 2025.06.01)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <div class="video-body">
-                <h3>우정의노래</h3>
-                <p class="video-meta">attirante voice 아띠랑보이스 · 2025.06.01</p>
-              </div>
-              <a class="link-chip" href="https://youtube.com/shorts/QoQmqHtSCCM" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
             </article>
           </div>
         </div>
